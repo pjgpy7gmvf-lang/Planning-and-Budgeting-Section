@@ -1,0 +1,99 @@
+{
+  "site": {
+    "group": "กลุ่มงานบริหารงานงบประมาณและแผนงาน",
+    "school": "โรงเรียนราชประชานุเคาะห์ ๕๓ จังหวัดสกลนคร",
+    "logo": "",
+    "intro": "รวมลิงก์ระบบงานและแอพของกลุ่มงานไว้ในที่เดียว ค้นหาชื่อแอพหรือเลือกหมวด แล้วกดเปิดใช้งานได้ทันทีจากมือถือหรือคอมพิวเตอร์",
+    "about": "กลุ่มงานบริหารงานงบประมาณและแผนงานดูแลการวางแผน จัดสรร และติดตามการใช้งบประมาณของสถานศึกษา ให้ทุกฝ่ายทำงานได้ตามแผนและตรวจสอบได้",
+    "duties": "จัดทำแผนปฏิบัติการประจำปีและโครงการ\nจัดสรรและติดตามการใช้งบประมาณ\nงานการเงิน บัญชี และพัสดุ\nรายงานผลการดำเนินงานตามแผน",
+    "room": "แผนงานและงบประมาณ",
+    "phone": "042-707677, 042-707680",
+    "email": "rpk.sakon53@gmail.com",
+    "hours": "08.00-16.30"
+  },
+  "cats": {
+    "office": {
+      "name": "งานสารบรรณและธุรการ",
+      "color": "#6d4fd6",
+      "order": 10
+    },
+    "plan": {
+      "name": "แผนงานและโครงการ",
+      "color": "#2a7fff",
+      "order": 20
+    },
+    "budget": {
+      "name": "งบประมาณ",
+      "color": "#e0186a",
+      "order": 30
+    },
+    "fin": {
+      "name": "การเงินและบัญชี",
+      "color": "#0b8f8f",
+      "order": 40
+    },
+    "supply": {
+      "name": "พัสดุและสินทรัพย์",
+      "color": "#d97c00",
+      "order": 50
+    }
+  },
+  "apps": {
+    "doc-register": {
+      "cat": "office",
+      "name": "ทะเบียนหนังสือ",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbz0qXZJoZjrITvRPQp_ToyNxQ0SR3J7LTqtVmam3q67lVxvrRZh2qRZ4D3YF4QKIAc/exec",
+      "icon": "",
+      "order": 10
+    },
+    "project-spend": {
+      "cat": "budget",
+      "name": "ขออนุมัติใช้เงินโครงการ",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbxMzn6O2bktwXP0m_3TOadvH7JKQwjBGnfxAlGdQjYG8d4_EH-7vv3PA4KU4AtkMouu/exec",
+      "icon": "",
+      "order": 30
+    },
+    "subsidy-cutoff": {
+      "cat": "fin",
+      "name": "ระบบตัดยอดเงินอุดหนุน",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbyK9-d2S6n88HdU72Mm-7YRvCzuYy2j_xvD1DoZAe4jtvFgGL6ncMqaiwZPiaZAnXr4/exec",
+      "icon": "",
+      "order": 10
+    },
+    "travel-8708": {
+      "cat": "fin",
+      "name": "ระบบเบิกค่าเดินทางไปราชการ (แบบ 8708)",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbxhvnAG0EQbpsneCwLYkyzSWvxrmRoy-UnqJ3fVvEFV2-odtxxUvivSvfGXF0hwafQ-/exec",
+      "icon": "",
+      "order": 10
+    },
+    "procurement": {
+      "cat": "supply",
+      "name": "งานจัดซื้อ-จัดจ้าง",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbz26Rd85QhD9tP99SY4ZtT6u_9eqn1PrWyJpzZw83xcq4iVSD2jM0UZJ-FukBQtu3TG9w/exec",
+      "icon": "",
+      "order": 10
+    },
+    "supply-register": {
+      "cat": "supply",
+      "name": "ทะเบียนพัสดุและตรวจสอบพัสดุ",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbxotoIR7whLv75CbB06ihVWVVnNakEnMqGRbaH2doKOQx5vQ1GGgJ7qZpFYfZMpzD2Q/exec",
+      "icon": "",
+      "order": 20
+    },
+    "demolition-docs": {
+      "cat": "supply",
+      "name": "ระบบเอกสารรื้อถอนสิ่งปลูกสร้าง",
+      "desc": "",
+      "url": "https://script.google.com/macros/s/AKfycbzmOMXRcghcLhD7boekfXKVuOvmuE_e1A85C26bc1EBIllHhEfAe35XuK_kHBzPZyvq/exec",
+      "icon": "",
+      "order": 30
+    }
+  }
+}
