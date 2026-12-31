@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กลุ่มงานงบประมาณและแผนงาน</title>
+<meta name="description" content="รวมลิงก์ระบบงานและแอพของกลุ่มงานบริหารงานงบประมาณและแผนงาน โรงเรียนราชประชานุเคาะห์ ๕๓ จังหวัดสกลนคร">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--card:light-dark(#ffffff,#0b3243);--soft:light-dark(#eef8fb,#0f3a4c);--line:light-dark(#b7d9e5,#1d4b5d);--mute:light-dark(#3f5e6a,#9fc4d2);--hero:light-dark(#06222e,#031820);--ice:#dff1f7;--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#5fd3a8);--bad:light-dark(#c01048,#ff8db6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","IBM Plex Sans Thai","Noto Sans Thai",sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+
+/* top bar */
+nav{background:var(--hero);color:var(--ice);position:sticky;top:0;z-index:5;border-bottom:1px solid #12384a}
+nav .in{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;overflow:hidden;background:#12384a;color:var(--ice);font-weight:700;font-size:20px}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.logo svg{width:100%;height:100%;display:block}
+.flogo{width:64px;height:64px;border-radius:16px;overflow:hidden;margin-bottom:14px}
+.brand{flex:1;line-height:1.25;text-decoration:none}
+.brand b{display:block;font-weight:600;font-size:15px}
+.brand small{display:block;color:#9fc4d2;font-size:13px}
+nav .links{display:flex;gap:2px;align-items:center}
+nav .links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--ice);white-space:nowrap}
+nav .links a:hover{background:#12384a}
+#adminLink{display:inline-flex;align-items:center;gap:6px;border:1px solid #2b5669}
+@media(max-width:700px){nav .links a:not(#adminLink){display:none}}
+
+/* hero */
+header{background:var(--hero);color:var(--ice);position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.kicker{display:inline-block;font-size:14px;color:#9fc4d2;margin-bottom:10px}
+header h1{font-size:clamp(32px,5vw,52px);line-height:1.1;font-weight:700;text-wrap:balance}
+header p{color:#bfe1ec;max-width:60ch;margin:14px 0 22px;font-size:17px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:4px 6px 4px 16px;max-width:580px;box-shadow:0 10px 30px #0006}
+.search svg{flex:none}
+.search input{flex:1;border:0;outline:0;font-size:17px;padding:12px 4px;background:transparent;color:#06222e}
+.search input:focus-visible{outline:0}
+.search kbd{font:13px "Space Grotesk",sans-serif;color:#3f5e6a;border:1px solid #c9dfe7;border-radius:6px;padding:2px 7px}
+.search button{border:0;background:#e6eef1;color:#06222e;border-radius:10px;font-size:14px;padding:10px 14px;min-height:44px}
+.search:focus-within{box-shadow:0 0 0 3px var(--hot),0 10px 30px #0006}
+.stats{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.stats div{font-size:14px;color:#9fc4d2}
+.stats b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif;color:var(--ice)}
+.art{width:100%;height:auto;max-height:310px}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.art{display:none}.search kbd{display:none}}
+
+/* chips, recent */
+.recent{margin-bottom:22px}
+.recent h2,.sec-h{font-size:15px;font-family:"IBM Plex Sans Thai",sans-serif;font-weight:600;color:var(--mute);margin-bottom:10px}
+.recent .row{display:flex;gap:10px}
+.recent a{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 8px;text-decoration:none;font-weight:500;min-height:48px;max-width:260px}
+.recent a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:8px;padding:2px 2px 6px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;border-radius:999px;padding:8px 16px;min-height:44px;display:flex;align-items:center;gap:8px}
+.chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chips button em{font-style:normal;font-size:13px;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true] em{color:inherit;opacity:.75}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:16px 0 4px;color:var(--mute);font-size:14px}
+
+/* groups and cards */
+section.grp{margin-top:30px}
+section.grp h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+section.grp h2 i{width:12px;height:12px;border-radius:4px;flex:none}
+section.grp h2 span{font-family:"IBM Plex Sans Thai",sans-serif;font-size:14px;font-weight:400;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;min-height:164px;transition:transform .15s,box-shadow .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #06222e24;border-color:transparent}
+.card .top{display:flex;align-items:center;gap:12px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
+.ico.sm{width:32px;height:32px;border-radius:9px;font-size:15px}
+.ico{box-shadow:inset 0 1px 0 #ffffff4d,0 6px 14px -8px #06222e}
+.ico svg{width:58%;height:58%;display:block}
+.icopick{display:flex;gap:10px;align-items:center}
+.icopick select{flex:1}
+.card h3{font-family:"IBM Plex Sans Thai",sans-serif;font-size:17px;font-weight:600;line-height:1.35}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.card .go{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;padding-top:10px;border-top:1px solid var(--line)}
+.card .go .arr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);transition:background .15s,color .15s}
+a.card:hover .go .arr{background:var(--hot);color:#fff}
+.tag{font-size:13px;font-weight:500;border-radius:6px;padding:2px 8px;background:#ff2e7e1f;color:var(--bad)}
+.card.wait{border-style:dashed;background:transparent}
+.card.wait .go{color:var(--mute);font-weight:500}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px;margin-top:24px}
+
+/* about + footer */
+.about{background:var(--card);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
+.about h2{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.duties{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.duties li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px}
+.duties li b{font:700 15px/1.6 "Space Grotesk",sans-serif;color:var(--hot);flex:none}
+footer{background:var(--hero);color:#bfe1ec;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+footer h2{font-size:22px;color:var(--ice);margin-bottom:10px}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+footer dt{color:#9fc4d2}footer dd{margin:0;color:var(--ice);overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mute)}
+footer .small{color:#8fb5c4}
+
+/* admin */
+#admin h1{font-size:clamp(28px,4vw,40px)}
+.ahead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.state{font-size:14px;color:var(--mute)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{flex:none;border:0;background:none;color:var(--mute);padding:12px 16px;font-size:16px;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.panel+.panel{margin-top:16px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel>.small{margin:0 0 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:600}
+.f input,.f textarea,.f select{font-size:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.f textarea{min-height:96px;resize:vertical}
+.f .hint{font-size:13px;color:var(--mute)}
+.f .err{font-size:13px;color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.del{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.icb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;width:40px;height:40px;display:inline-grid;place-items:center;font-size:15px}
+.icb:disabled{opacity:.35}
+.icb.del{color:var(--bad)}
+.logoedit{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logoedit .logo{width:80px;height:80px;border-radius:18px;font-size:28px;background:var(--soft);color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw label{position:relative;width:40px;height:40px;border-radius:10px;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw input:checked+span{position:absolute;inset:-4px;border:3px solid var(--ink);border-radius:13px}
+.sw input:focus-visible+span{outline:3px solid var(--hot)}
+.list{display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.item .t{flex:1}
+.item .t b{display:block;font-weight:600;overflow-wrap:anywhere}
+.item .t small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.no{color:var(--bad)}
+.lh{font-size:15px;font-weight:600;margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+.lh i{width:10px;height:10px;border-radius:3px}
+.draft{border:2px solid var(--hot);margin-bottom:20px}
+.draft p{margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:20;box-shadow:0 10px 30px #0005;max-width:calc(100vw - 32px)}
+#toast button{border:0;background:var(--hot);color:#fff;border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600}
+@media(max-width:600px){.item{flex-wrap:wrap}.item .acts{width:100%;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.card,.card .go .arr{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <div class="logo" id="navLogo" aria-hidden="true"></div>
+    <a class="brand" href="#top"><b id="navGroup">กลุ่มงานบริหารงานงบประมาณและแผนงาน</b><small id="navSchool">โรงเรียนราชประชานุเคาะห์ ๕๓ จังหวัดสกลนคร</small></a>
+    <div class="links">
+      <a href="#apps">แอพ</a><a href="#about">เกี่ยวกับ</a><a href="#contact">ติดต่อ</a>
+      <a href="#admin" id="adminLink" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>จัดการ</a>
+    </div>
+  </div>
+</nav>
+
+<div id="pub">
+<header class="band" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker" id="heroSchool">โรงเรียนราชประชานุเคาะห์ ๕๓ จังหวัดสกลนคร</span>
+      <h1 id="heroGroup">กลุ่มงานบริหารงานงบประมาณและแผนงาน</h1>
+      <p id="heroIntro">รวมลิงก์ระบบงานและแอพของกลุ่มงานไว้ในที่เดียว ค้นหาชื่อแอพหรือเลือกหมวด แล้วกดเปิดใช้งานได้ทันทีจากมือถือหรือคอมพิวเตอร์</p>
+      <label class="search" for="q">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f5e6a" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="q" type="search" placeholder="ค้นหาแอพ เช่น โครงการ, พัสดุ" autocomplete="off" aria-label="ค้นหาแอพ">
+        <kbd>/</kbd>
+        <button type="button" id="clear">ล้าง</button>
+      </label>
+      <div class="stats"><div><b id="stApps">0</b>แอพทั้งหมด</div><div><b id="stCats">0</b>หมวดงาน</div><div><b id="stReady">0</b>พร้อมใช้งาน</div></div>
+    </div>
+    <svg class="art" viewBox="0 0 420 300" role="img" aria-label="ภาพเอกสารแผนงานกับกราฟงบประมาณ">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4ecf4"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c98"/><stop offset="1" stop-color="#e0186a"/></linearGradient>
+      </defs>
+      <ellipse cx="215" cy="282" rx="180" ry="12" fill="#000" opacity=".25"/>
+      <rect x="150" y="18" width="200" height="250" rx="14" fill="#9fc4d2" transform="rotate(6 250 143)"/>
+      <rect x="92" y="26" width="210" height="252" rx="14" fill="url(#g1)"/>
+      <rect x="92" y="26" width="210" height="44" rx="14" fill="#c9e6f0"/>
+      <rect x="92" y="56" width="210" height="14" fill="#c9e6f0"/>
+      <rect x="112" y="40" width="98" height="10" rx="5" fill="#06222e"/>
+      <circle cx="276" cy="46" r="9" fill="#ff2e7e"/>
+      <g fill="#06222e" opacity=".55">
+        <rect x="112" y="92" width="44" height="8" rx="4"/><rect x="112" y="124" width="56" height="8" rx="4"/>
+        <rect x="112" y="156" width="38" height="8" rx="4"/><rect x="112" y="188" width="50" height="8" rx="4"/>
+      </g>
+      <rect x="176" y="88" width="104" height="16" rx="8" fill="#d4ecf4"/><rect x="176" y="88" width="82" height="16" rx="8" fill="#2a7fff"/>
+      <rect x="176" y="120" width="104" height="16" rx="8" fill="#d4ecf4"/><rect x="176" y="120" width="58" height="16" rx="8" fill="#0fa3a3"/>
+      <rect x="176" y="152" width="104" height="16" rx="8" fill="#d4ecf4"/><rect x="176" y="152" width="96" height="16" rx="8" fill="#ff2e7e"/>
+      <rect x="176" y="184" width="104" height="16" rx="8" fill="#d4ecf4"/><rect x="176" y="184" width="40" height="16" rx="8" fill="#f29a1f"/>
+      <rect x="112" y="222" width="168" height="1.5" fill="#9fc4d2"/>
+      <rect x="112" y="236" width="80" height="9" rx="4.5" fill="#06222e" opacity=".35"/>
+      <ellipse cx="350" cy="262" rx="40" ry="11" fill="#b86d06"/>
+      <rect x="310" y="236" width="80" height="26" fill="#f29a1f"/>
+      <ellipse cx="350" cy="236" rx="40" ry="11" fill="#ffc35c"/>
+      <rect x="310" y="214" width="80" height="22" fill="#f6a93a"/>
+      <ellipse cx="350" cy="214" rx="40" ry="11" fill="#ffd27f"/>
+      <text x="350" y="219" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="15" fill="#8a4f00">฿</text>
+      <circle cx="66" cy="210" r="44" fill="#0b3243"/>
+      <circle cx="66" cy="210" r="30" fill="none" stroke="#2a7fff" stroke-width="16"/>
+      <circle cx="66" cy="210" r="30" fill="none" stroke="url(#g2)" stroke-width="16" stroke-dasharray="70 189" transform="rotate(-90 66 210)"/>
+      <circle cx="66" cy="210" r="30" fill="none" stroke="#0fa3a3" stroke-width="16" stroke-dasharray="40 189" stroke-dashoffset="-70" transform="rotate(-90 66 210)"/>
+    </svg>
+  </div>
+</header>
+
+<main class="band" id="apps">
+  <div class="wrap">
+    <div class="recent" id="recent" hidden><h2>เปิดล่าสุด</h2><div class="row scroll" id="recentRow"></div></div>
+    <div class="chips scroll" id="chips" role="group" aria-label="เลือกหมวด"></div>
+    <div class="meta"><span id="count"></span><span id="srcNote"></span></div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>เกี่ยวกับกลุ่มงาน</h2>
+      <p id="aboutText"></p>
+    </div>
+    <div>
+      <h2>งานที่รับผิดชอบ</h2>
+      <ol class="duties" id="duties"></ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>ติดต่อกลุ่มงาน</h2>
+      <dl id="contactList"></dl>
+      <p class="small" id="contactEmpty">ผู้ดูแลยังไม่ได้ใส่ข้อมูลติดต่อ</p>
+    </div>
+    <div>
+      <div class="logo flogo" id="footLogo" aria-hidden="true"></div>
+      <h2 id="footGroup">กลุ่มงานบริหารงานงบประมาณและแผนงาน</h2>
+      <p id="footSchool" style="margin:0"></p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<section class="band" id="admin" hidden>
+  <div class="wrap">
+    <div class="ahead">
+      <div><h1>จัดการเว็บไซต์</h1><div class="state" id="adminState">กำลังโหลดข้อมูล</div></div>
+      <a class="btn" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">ดูหน้าเว็บ</a>
+    </div>
+
+    <div class="panel draft" id="draftBar" hidden>
+      <h2>มีการแก้ไขที่ยังไม่เผยแพร่</h2>
+      <p>ตอนนี้เห็นการแก้ไขเฉพาะในเครื่องนี้ ดาวน์โหลด data.json แล้วอัปโหลดแทนไฟล์เดิมใน GitHub เพื่อให้ทุกคนเห็น</p>
+      <div class="btns">
+        <button type="button" class="btn pri" id="draftDl">1. ดาวน์โหลด data.json</button>
+        <a class="btn" href="https://github.com/pjgpy7gmvf-lang/Planning-and-Budgeting-Section/upload/main" target="_blank" rel="noopener" style="text-decoration:none">2. เปิดหน้าอัปโหลดใน GitHub</a>
+        <button type="button" class="btn del" id="draftDel">ทิ้งฉบับร่าง</button>
+      </div>
+    </div>
+
+    <div id="console">
+      <div class="tabs scroll" role="tablist">
+        <button type="button" role="tab" id="t-site" aria-selected="true" aria-controls="p-site">ข้อมูลพื้นฐาน</button>
+        <button type="button" role="tab" id="t-apps" aria-selected="false" aria-controls="p-apps">ลิงก์แอพ</button>
+        <button type="button" role="tab" id="t-cats" aria-selected="false" aria-controls="p-cats">หมวด</button>
+      </div>
+
+      <div id="p-site" role="tabpanel">
+        <form class="panel" id="siteForm" novalidate>
+          <h2>หน่วยงาน</h2>
+          <p class="small">ข้อความส่วนนี้แสดงที่แถบด้านบนและหัวเว็บ</p>
+          <div class="fg">
+            <div class="f"><label for="s-group">ชื่อกลุ่มงาน</label><input id="s-group" maxlength="120"></div>
+            <div class="f"><label for="s-school">ชื่อโรงเรียน / หน่วยงาน</label><input id="s-school" maxlength="120"></div>
+            <div class="f full"><label for="s-intro">ข้อความต้อนรับ</label><textarea id="s-intro" maxlength="400"></textarea></div>
+            <div class="f full"><label>โลโก้</label>
+              <div class="logoedit"><div class="logo" id="logoPrev"></div>
+                <div class="btns" style="margin:0">
+                  <label class="btn" for="s-logo" style="display:inline-flex;align-items:center">เลือกรูปโลโก้</label>
+                  <input id="s-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+                  <button type="button" class="btn del" id="logoDel">ใช้ตราเริ่มต้น</button>
+                </div>
+              </div>
+              <span class="hint" id="logoHint">ถ้าไม่ใส่โลโก้ จะใช้ตรากลุ่มงานที่ออกแบบไว้ อัปโหลด PNG, JPG หรือ SVG ไม่เกิน 3 MB รูปสี่เหลี่ยมจัตุรัสดูดีที่สุด</span>
+            </div>
+          </div>
+          <h2 style="margin-top:26px">เกี่ยวกับกลุ่มงาน</h2>
+          <div class="fg" style="margin-top:12px">
+            <div class="f full"><label for="s-about">คำอธิบายกลุ่มงาน</label><textarea id="s-about" maxlength="1000"></textarea></div>
+            <div class="f full"><label for="s-duties">งานที่รับผิดชอบ</label><textarea id="s-duties" maxlength="1500"></textarea><span class="hint">พิมพ์บรรทัดละหนึ่งงาน</span></div>
+          </div>
+          <h2 style="margin-top:26px">ข้อมูลติดต่อ</h2>
+          <div class="fg" style="margin-top:12px">
+            <div class="f"><label for="s-room">ห้องทำงาน</label><input id="s-room" maxlength="120"></div>
+            <div class="f"><label for="s-phone">เบอร์โทร</label><input id="s-phone" type="tel" maxlength="60"></div>
+            <div class="f"><label for="s-email">อีเมล</label><input id="s-email" type="email" maxlength="120"></div>
+            <div class="f"><label for="s-hours">เวลาทำการ</label><input id="s-hours" maxlength="120"></div>
+          </div>
+          <div class="btns"><button class="btn pri" id="siteSave" type="submit">บันทึกข้อมูล</button><span class="state" id="siteMsg"></span></div>
+        </form>
+      </div>
+
+      <div id="p-apps" role="tabpanel" hidden>
+        <form class="panel" id="appForm" novalidate>
+          <h2 id="appFormTitle">เพิ่มลิงก์แอพ</h2>
+          <p class="small">ลิงก์ต้องขึ้นต้นด้วย https:// เช่น ลิงก์เว็บแอพจาก Apps Script</p>
+          <input type="hidden" id="a-id">
+          <div class="fg">
+            <div class="f"><label for="a-name">ชื่อแอพ</label><input id="a-name" maxlength="80" required></div>
+            <div class="f"><label for="a-cat">หมวด</label><select id="a-cat"></select></div>
+            <div class="f full"><label for="a-url">ลิงก์</label><input id="a-url" type="url" inputmode="url" maxlength="600" placeholder="https://script.google.com/macros/s/.../exec"><span class="err" id="a-err"></span></div>
+            <div class="f full"><label for="a-desc">คำอธิบายสั้น ๆ</label><input id="a-desc" maxlength="140"></div>
+            <div class="f"><label for="a-icon">ไอคอน</label><div class="icopick"><span id="a-icoPrev"></span><select id="a-icon"></select></div><span class="hint">ค่าเริ่มต้นเลือกไอคอนให้เองตามชื่อแอพ</span></div>
+          </div>
+          <div class="btns"><button class="btn pri" id="appSave" type="submit">เพิ่มแอพ</button><button class="btn" type="button" id="appCancel" hidden>ยกเลิกการแก้ไข</button><span class="state" id="appMsg"></span></div>
+        </form>
+        <div class="panel">
+          <h2>แอพทั้งหมด</h2>
+          <p class="small">กดลูกศรเพื่อเรียงลำดับในหมวด กดแก้ไขเพื่อโหลดข้อมูลขึ้นฟอร์มด้านบน</p>
+          <div id="appList"></div>
+        </div>
+      </div>
+
+      <div id="p-cats" role="tabpanel" hidden>
+        <form class="panel" id="catForm" novalidate>
+          <h2 id="catFormTitle">เพิ่มหมวด</h2>
+          <input type="hidden" id="c-id">
+          <div class="fg">
+            <div class="f"><label for="c-name">ชื่อหมวด</label><input id="c-name" maxlength="60"></div>
+            <div class="f"><label>สี</label><div class="sw" id="swatches"></div></div>
+          </div>
+          <div class="btns"><button class="btn pri" id="catSave" type="submit">เพิ่มหมวด</button><button class="btn" type="button" id="catCancel" hidden>ยกเลิกการแก้ไข</button><span class="state" id="catMsg"></span></div>
+        </form>
+        <div class="panel">
+          <h2>หมวดทั้งหมด</h2>
+          <p class="small">ลบหมวดได้เมื่อไม่มีแอพอยู่ในหมวดนั้น</p>
+          <div class="list" id="catList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastUndo" hidden>เลิกทำ</button></div>
+
+<script src="store.js"></script>
+<script>
+{
+  const PAL = ['#2a7fff','#e0186a','#0b8f8f','#d97c00','#6d4fd6','#2f9e44','#c2410c','#475569'];
+  // ไอคอนเส้น 24x24 เลือกอัตโนมัติจากชื่อแอพ หรือเลือกเองในหน้าแอดมิน
+  const ICONS = {
+    cart:     {t:'จัดซื้อจัดจ้าง', d:'<circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/>'},
+    box:      {t:'พัสดุ ครุภัณฑ์', d:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/>'},
+    building: {t:'อาคาร สิ่งปลูกสร้าง', d:'<path d="M4 21V9l6-3v15M10 21V4l10 4v13M2 21h20"/><path d="M14 10h2M14 14h2M14 18h2M6 12h1M6 16h1"/>'},
+    car:      {t:'เดินทาง', d:'<path d="M5 17H4a1 1 0 0 1-1-1v-4l2.2-5A2 2 0 0 1 7 5.8h10a2 2 0 0 1 1.8 1.2L21 12v4a1 1 0 0 1-1 1h-1M3 12h18M9.5 17h5"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>'},
+    book:     {t:'หนังสือ สารบรรณ', d:'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7M8 11h5"/>'},
+    coins:    {t:'เงินอุดหนุน', d:'<ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M3 10v4c0 1.4 2.7 2.5 6 2.5"/><ellipse cx="16" cy="14" rx="5" ry="2.2"/><path d="M11 14v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4"/>'},
+    approve:  {t:'ขออนุมัติ', d:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 14.5l2.5 2.5 4.5-5"/>'},
+    wallet:   {t:'เบิกจ่าย การเงิน', d:'<path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><circle cx="16" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>'},
+    target:   {t:'แผนงาน โครงการ', d:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'},
+    chart:    {t:'งบประมาณ รายงาน', d:'<path d="M3 3v18h18M7 16v-4M11 16V8M15 16v-6M19 16V5"/>'},
+    check:    {t:'ตรวจสอบ', d:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1M9 13l2 2 4-4"/>'},
+    users:    {t:'บุคลากร นักเรียน', d:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-3-5.2"/>'},
+    calendar: {t:'ปฏิทิน กำหนดการ', d:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>'},
+    grid:     {t:'ทั่วไป', d:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'}
+  };
+  const RULES = [
+    [/รื้อถอน|สิ่งปลูกสร้าง|อาคาร|ก่อสร้าง|ซ่อมแซม/, 'building'],
+    [/เดินทาง|ไปราชการ|ยานพาหนะ|รถยนต์/, 'car'],
+    [/หนังสือ|สารบรรณ|จดหมาย|คำสั่ง/, 'book'],
+    [/จัดซื้อ|จัดจ้าง|ซื้อ|จ้าง/, 'cart'],
+    [/พัสดุ|ครุภัณฑ์|วัสดุ|สินทรัพย์/, 'box'],
+    [/อุดหนุน|ตัดยอด|เงินสด|รับจ่าย|รายได้/, 'coins'],
+    [/อนุมัติ/, 'approve'],
+    [/เบิก|การเงิน|บัญชี|ภาษี/, 'wallet'],
+    [/ปฏิทิน|กำหนดการ|นัดหมาย/, 'calendar'],
+    [/แผน|โครงการ/, 'target'],
+    [/งบประมาณ|ติดตาม|รายงาน|สถิติ|สรุป/, 'chart'],
+    [/ตรวจสอบ|ประเมิน/, 'check'],
+    [/นักเรียน|ครู|บุคลากร|สมาชิก/, 'users']
+  ];
+  const autoIcon = text => (RULES.find(r => r[0].test(text)) || [0, 'grid'])[1];
+  const iconFor = a => (a.icon && ICONS[a.icon]) ? a.icon : autoIcon(a.name + ' ' + (a.desc || ''));
+  const svgIcon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICONS[k] || ICONS.grid).d}</svg>`;
+  const tile = (c, k, sm) => `<span class="ico${sm ? ' sm' : ''}" style="background:${c};background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 60%,#000))" aria-hidden="true">${svgIcon(k)}</span>`;
+  const SITE0 = {
+    group:'กลุ่มงานบริหารงานงบประมาณและแผนงาน', school:'โรงเรียนราชประชานุเคาะห์ ๕๓ จังหวัดสกลนคร', logo:'',
+    intro:'รวมลิงก์ระบบงานและแอพของกลุ่มงานไว้ในที่เดียว ค้นหาชื่อแอพหรือเลือกหมวด แล้วกดเปิดใช้งานได้ทันทีจากมือถือหรือคอมพิวเตอร์',
+    about:'กลุ่มงานบริหารงานงบประมาณและแผนงานดูแลการวางแผน จัดสรร และติดตามการใช้งบประมาณของสถานศึกษา ให้ทุกฝ่ายทำงานได้ตามแผนและตรวจสอบได้',
+    duties:'จัดทำแผนปฏิบัติการประจำปีและโครงการ\nจัดสรรและติดตามการใช้งบประมาณ\nงานการเงิน บัญชี และพัสดุ\nรายงานผลการดำเนินงานตามแผน',
+    room:'', phone:'', email:'', hours:''
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const str = (v, n) => (typeof v === 'string' ? v : v == null ? '' : String(v)).slice(0, n);
+  const okUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u);
+  const okColor = c => /^#[0-9a-f]{6}$/i.test(c) ? c : PAL[7];
+  const okLogo = s => /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s) ? s : '';
+  const initial = name => (String(name).replace(/^[\sเแโใไ]+/, '')[0] || '•');
+  const byOrder = (a, b) => (a.order - b.order) || a.name.localeCompare(b.name, 'th');
+
+  let site = {...SITE0}, cats = [], apps = [];
+  let live = false, failed = false;
+  const db = store.db;
+  let cur = 'all', recent = [];
+  try { cur = localStorage.getItem('cat') || 'all'; recent = JSON.parse(localStorage.getItem('recent') || '[]'); if (!Array.isArray(recent)) recent = []; } catch (e) { recent = []; }
+
+  const cleanSite = d => {
+    const o = {...SITE0};
+    for (const k of Object.keys(SITE0)) if (d && d[k] != null) o[k] = str(d[k], 1500);
+    o.logo = okLogo(str(d && d.logo, 500000));
+    return o;
+  };
+  const cleanCat = s => { const d = s.data() || {}; return {id:s.id, name:str(d.name,60) || 'ไม่มีชื่อ', color:okColor(str(d.color,7)), order:Number(d.order) || 0}; };
+  const cleanApp = s => { const d = s.data() || {}; const u = str(d.url,600).trim(); return {id:s.id, cat:str(d.cat,200), name:str(d.name,80) || 'ไม่มีชื่อ', desc:str(d.desc,140), url: okUrl(u) ? u : '', icon: ICONS[str(d.icon,20)] ? str(d.icon,20) : '', order:Number(d.order) || 0}; };
+
+  const catOf = id => cats.find(c => c.id === id) || {id:'', name:'ไม่มีหมวด', color:PAL[7]};
+  // ตราเริ่มต้น: แท่งกราฟงบประมาณที่สูงขึ้น ลูกศรแผนงาน และเหรียญบาท
+  let embN = 0;
+  const emblem = () => {
+    const k = 'em' + (++embN);
+    return `<svg viewBox="0 0 64 64" role="img" aria-label="ตรากลุ่มงานงบประมาณและแผนงาน">
+      <defs><linearGradient id="${k}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a7fff"/><stop offset="1" stop-color="#0a6f78"/></linearGradient>
+      <linearGradient id="${k}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f6a93a"/></linearGradient></defs>
+      <rect width="64" height="64" rx="16" fill="url(#${k}a)"/>
+      <circle cx="10" cy="6" r="30" fill="#fff" opacity=".08"/>
+      <rect x="9" y="37" width="8" height="15" rx="2.5" fill="#fff" opacity=".7"/>
+      <rect x="20" y="29" width="8" height="23" rx="2.5" fill="#fff" opacity=".85"/>
+      <rect x="31" y="21" width="8" height="31" rx="2.5" fill="#fff"/>
+      <rect x="7" y="53" width="36" height="2.5" rx="1.25" fill="#fff" opacity=".6"/>
+      <path d="M9 31 L21 21 L29 25 L44 11" fill="none" stroke="#ff2e7e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M38.5 9.5 L47.5 8 L46 17 Z" fill="#ff2e7e" stroke="#ff2e7e" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="49" cy="46" r="10" fill="#8a4f00" opacity=".35"/>
+      <circle cx="49" cy="44.5" r="10" fill="url(#${k}b)" stroke="#b86d06" stroke-width="1.5"/>
+      <circle cx="49" cy="44.5" r="6.6" fill="none" stroke="#b86d06" stroke-width="1" opacity=".6"/>
+      <text x="49" y="48.6" text-anchor="middle" font-family="Space Grotesk,IBM Plex Sans Thai,sans-serif" font-weight="700" font-size="11" fill="#8a4f00">฿</text>
+    </svg>`;
+  };
+  const logoHTML = lg => lg ? `<img src="${esc(lg)}" alt="โลโก้">` : emblem();
+
+  /* ---------- public view ---------- */
+  function renderSite() {
+    const g = site.group || SITE0.group;
+    $('navGroup').textContent = g; $('heroGroup').textContent = g; $('footGroup').textContent = g;
+    $('navSchool').textContent = site.school || 'ชื่อโรงเรียน';
+    $('heroSchool').textContent = site.school || '';
+    $('heroSchool').hidden = !site.school;
+    $('footSchool').textContent = site.school;
+    $('heroIntro').textContent = site.intro;
+    $('aboutText').textContent = site.about;
+    $('navLogo').innerHTML = logoHTML(site.logo);
+    $('footLogo').innerHTML = logoHTML(site.logo);
+    $('duties').innerHTML = site.duties.split('\n').map(s => s.trim()).filter(Boolean)
+      .map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join('');
+    const rows = [['ห้องทำงาน', site.room], ['โทร', site.phone], ['อีเมล', site.email], ['เวลาทำการ', site.hours]].filter(r => r[1]);
+    $('contactList').innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    $('contactEmpty').hidden = rows.length > 0;
+  }
+
+  function renderChips() {
+    if (cur !== 'all' && !cats.some(c => c.id === cur)) cur = 'all';
+    const n = id => apps.filter(a => a.cat === id).length;
+    $('chips').innerHTML = [{id:'all', name:'ทั้งหมด', k:apps.length}, ...cats.slice().sort(byOrder).map(c => ({...c, k:n(c.id)}))]
+      .map(c => `<button type="button" data-id="${esc(c.id)}" aria-pressed="${c.id === cur}">${c.color ? `<i style="background:${c.color}"></i>` : ''}${esc(c.name)} <em>${c.k}</em></button>`).join('');
+  }
+
+  const card = a => {
+    const c = catOf(a.cat);
+    const head = `<div class="top">${tile(c.color, iconFor(a))}<h3>${esc(a.name)}</h3></div><p>${esc(a.desc)}</p>`;
+    if (a.url) return `<a class="card" href="${esc(a.url)}" target="_blank" rel="noopener" data-id="${esc(a.id)}">${head}<div class="go"><span>เปิดแอพ</span><span class="arr" aria-hidden="true">↗</span></div></a>`;
+    return `<div class="card wait">${head}<div class="go"><span class="tag">ยังไม่มีลิงก์</span><span>เร็ว ๆ นี้</span></div></div>`;
+  };
+
+  function renderList() {
+    const t = $('q').value.trim().toLowerCase();
+    const hit = apps.filter(a => {
+      if (cur !== 'all' && a.cat !== cur) return false;
+      return !t || (a.name + ' ' + a.desc + ' ' + catOf(a.cat).name).toLowerCase().includes(t);
+    });
+    $('count').textContent = t ? `พบ ${hit.length} แอพ` : `${hit.length} แอพ`;
+    $('stApps').textContent = apps.length;
+    $('stCats').textContent = cats.length;
+    $('stReady').textContent = apps.filter(a => a.url).length;
+    if (!hit.length) {
+      $('list').innerHTML = apps.length
+        ? `<div class="empty">ไม่พบแอพที่ตรงกับ “${esc($('q').value)}” ลองพิมพ์คำอื่น หรือเลือกหมวด “ทั้งหมด”</div>`
+        : `<div class="empty">${live ? 'ยังไม่มีลิงก์แอพ ผู้ดูแลเพิ่มได้ที่หน้าจัดการ' : failed ? 'โหลดรายชื่อแอพไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง' : 'กำลังโหลดรายชื่อแอพ'}</div>`;
+      return;
+    }
+    const groups = cats.slice().sort(byOrder).map(c => [c, hit.filter(a => a.cat === c.id)]);
+    const orphan = hit.filter(a => !cats.some(c => c.id === a.cat));
+    if (orphan.length) groups.push([{id:'', name:'อื่น ๆ', color:PAL[7]}, orphan]);
+    $('list').innerHTML = groups.filter(g => g[1].length).map(([c, g]) =>
+      `<section class="grp"><h2><i style="background:${c.color}"></i>${esc(c.name)} <span>${g.length} แอพ</span></h2><div class="grid">${g.sort(byOrder).map(card).join('')}</div></section>`).join('');
+  }
+
+  function renderRecent() {
+    const rs = recent.map(id => apps.find(a => a.id === id && a.url)).filter(Boolean).slice(0, 6);
+    $('recent').hidden = !rs.length || !!$('q').value.trim();
+    $('recentRow').innerHTML = rs.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener" data-id="${esc(a.id)}">${tile(catOf(a.cat).color, iconFor(a), 1)}<span>${esc(a.name)}</span></a>`).join('');
+  }
+
+  function renderPublic() {
+    renderSite(); renderChips(); renderList(); renderRecent();
+    $('srcNote').textContent = store.hasDraft() ? 'กำลังแสดงฉบับร่างในเครื่องนี้ ยังไม่ได้เผยแพร่' : '';
+  }
+
+  /* ---------- admin view ---------- */
+  let siteDirty = false, pendingLogo = null;
+  const ready = () => live;
+
+  function renderAdminState() {
+    $('adminState').textContent = failed ? 'โหลด data.json ไม่ได้' : !live ? 'กำลังโหลดข้อมูล' : `${apps.length} แอพ ใน ${cats.length} หมวด`;
+    $('draftBar').hidden = !store.hasDraft();
+    for (const id of ['siteSave', 'appSave', 'catSave']) $(id).disabled = !ready();
+  }
+
+  function fillSiteForm() {
+    if (siteDirty) return;
+    for (const k of ['group','school','intro','about','duties','room','phone','email','hours']) $('s-' + k).value = site[k];
+    pendingLogo = site.logo;
+    $('logoPrev').innerHTML = logoHTML(pendingLogo);
+  }
+
+  function renderCatAdmin() {
+    const list = cats.slice().sort(byOrder);
+    $('catList').innerHTML = list.length ? list.map((c, i) => {
+      const n = apps.filter(a => a.cat === c.id).length;
+      return `<div class="item"><span class="ico sm" style="background:${c.color}" aria-hidden="true">${esc(initial(c.name))}</span>
+        <div class="t"><b>${esc(c.name)}</b><small>${n} แอพ</small></div>
+        <div class="acts">
+          <button type="button" class="icb" data-act="cup" data-id="${esc(c.id)}" aria-label="เลื่อนขึ้น" ${i ? '' : 'disabled'}>↑</button>
+          <button type="button" class="icb" data-act="cdn" data-id="${esc(c.id)}" aria-label="เลื่อนลง" ${i < list.length - 1 ? '' : 'disabled'}>↓</button>
+          <button type="button" class="btn" data-act="cedit" data-id="${esc(c.id)}">แก้ไข</button>
+          <button type="button" class="btn del" data-act="cdel" data-id="${esc(c.id)}">ลบ</button>
+        </div></div>`;
+    }).join('') : '<p class="small">ยังไม่มีหมวด เพิ่มหมวดแรกได้จากฟอร์มด้านบน</p>';
+    const sel = $('a-cat'), keep = sel.value;
+    sel.innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    if (list.some(c => c.id === keep)) sel.value = keep;
+    icoPrev();
+  }
+
+  function renderAppAdmin() {
+    const groups = cats.slice().sort(byOrder).map(c => [c, apps.filter(a => a.cat === c.id).sort(byOrder)]);
+    const orphan = apps.filter(a => !cats.some(c => c.id === a.cat));
+    if (orphan.length) groups.push([{id:'', name:'ไม่มีหมวด', color:PAL[7]}, orphan]);
+    const html = groups.filter(g => g[1].length).map(([c, g]) =>
+      `<div class="lh"><i style="background:${c.color}"></i>${esc(c.name)}</div><div class="list">${g.map((a, i) => `
+        <div class="item">${tile(c.color, iconFor(a), 1)}<div class="t"><b>${esc(a.name)}</b><small class="${a.url ? '' : 'no'}">${a.url ? esc(a.url) : 'ยังไม่มีลิงก์'}</small></div>
+        <div class="acts">
+          <button type="button" class="icb" data-act="aup" data-id="${esc(a.id)}" aria-label="เลื่อนขึ้น" ${i ? '' : 'disabled'}>↑</button>
+          <button type="button" class="icb" data-act="adn" data-id="${esc(a.id)}" aria-label="เลื่อนลง" ${i < g.length - 1 ? '' : 'disabled'}>↓</button>
+          <button type="button" class="btn" data-act="aedit" data-id="${esc(a.id)}">แก้ไข</button>
+          <button type="button" class="btn del" data-act="adel" data-id="${esc(a.id)}">ลบ</button>
+        </div></div>`).join('')}</div>`).join('');
+    $('appList').innerHTML = html || '<p class="small">ยังไม่มีแอพ เพิ่มแอพแรกได้จากฟอร์มด้านบน</p>';
+  }
+
+  function renderSwatches() {
+    $('swatches').innerHTML = PAL.map((c, i) => `<label style="background:${c}" title="สีที่ ${i + 1}"><input type="radio" name="c-color" id="c-col-${i}" value="${c}" ${i ? '' : 'checked'} aria-label="สีที่ ${i + 1}"><span></span></label>`).join('');
+  }
+
+  function renderAdmin() {
+    const isAdmin = location.hash === '#admin';
+    $('pub').hidden = isAdmin; $('admin').hidden = !isAdmin;
+    $('adminLink').hidden = !isAdmin && !store.hasDraft();
+    if (!isAdmin) return;
+    renderAdminState(); fillSiteForm(); renderCatAdmin(); renderAppAdmin();
+  }
+
+  function renderAll() { renderPublic(); renderAdmin(); }
+
+  /* ---------- toast ---------- */
+  let toastTimer = 0, undoFn = null;
+  function toast(msg, undo) {
+    $('toastText').textContent = msg; undoFn = undo || null;
+    $('toastUndo').hidden = !undo; $('toast').hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; undoFn = null; }, undo ? 8000 : 3500);
+  }
+  $('toastUndo').addEventListener('click', async () => {
+    const f = undoFn; $('toast').hidden = true; undoFn = null;
+    if (f) { try { await f(); toast('เลิกทำแล้ว'); } catch (e) { toast(errText(e)); } }
+  });
+  const errText = e => e && e.name === 'QuotaExceededError' ? 'พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม' : 'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+
+  /* ---------- public events ---------- */
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cur = b.dataset.id;
+    try { localStorage.setItem('cat', cur); } catch (x) {}
+    renderChips(); renderList();
+  });
+  $('q').addEventListener('input', () => { renderList(); renderRecent(); });
+  $('clear').addEventListener('click', () => { $('q').value = ''; renderList(); renderRecent(); $('q').focus(); });
+  addEventListener('keydown', e => {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('pub').hidden) { e.preventDefault(); $('q').focus(); }
+  });
+  $('pub').addEventListener('click', e => {
+    const a = e.target.closest('a[data-id]'); if (!a) return;
+    recent = [a.dataset.id, ...recent.filter(x => x !== a.dataset.id)].slice(0, 6);
+    try { localStorage.setItem('recent', JSON.stringify(recent)); } catch (x) {}
+    setTimeout(renderRecent, 300);
+  });
+  addEventListener('hashchange', renderAdmin);
+
+  /* ---------- admin events ---------- */
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); $(x.getAttribute('aria-controls')).hidden = !on; });
+  }));
+
+  $('siteForm').addEventListener('input', () => { siteDirty = true; $('siteMsg').textContent = 'ยังไม่ได้บันทึก'; });
+  $('siteForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (!ready()) return;
+    const d = {logo: pendingLogo || ''};
+    for (const k of ['group','school','intro','about','duties','room','phone','email','hours']) d[k] = $('s-' + k).value.trim();
+    if (!d.group) { $('siteMsg').textContent = 'ใส่ชื่อกลุ่มงานก่อน'; $('s-group').focus(); return; }
+    const btn = $('siteSave'); btn.disabled = true; $('siteMsg').textContent = 'กำลังบันทึก';
+    try { await db.doc('site/config').set(d); siteDirty = false; $('siteMsg').textContent = ''; toast('บันทึกข้อมูลพื้นฐานแล้ว'); }
+    catch (x) { $('siteMsg').textContent = errText(x); }
+    btn.disabled = !ready();
+  });
+  $('s-logo').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type) || f.size > 3 * 1024 * 1024) { $('logoHint').textContent = 'ใช้ไฟล์รูปภาพขนาดไม่เกิน 3 MB'; return; }
+    $('logoHint').textContent = 'กำลังเตรียมรูป';
+    try {
+      pendingLogo = okLogo(await store.shrinkLogo(f)); siteDirty = true;
+      $('logoPrev').innerHTML = logoHTML(pendingLogo);
+      $('logoHint').textContent = 'เลือกรูปแล้ว กด “บันทึกข้อมูล” เพื่อใช้โลโก้นี้';
+      $('siteMsg').textContent = 'ยังไม่ได้บันทึก';
+    } catch (x) { $('logoHint').textContent = (x && x.message) ? String(x.message) : 'ใช้รูปนี้ไม่ได้'; }
+  });
+  $('logoDel').addEventListener('click', () => {
+    pendingLogo = ''; siteDirty = true;
+    $('logoPrev').innerHTML = logoHTML('');
+    $('siteMsg').textContent = 'ยังไม่ได้บันทึก';
+  });
+
+  $('draftDl').addEventListener('click', store.download);
+  $('draftDel').addEventListener('click', () => {
+    if (!confirm('ทิ้งการแก้ไขที่ยังไม่เผยแพร่ทั้งหมด แล้วกลับไปใช้ข้อมูลบนเว็บ?')) return;
+    siteDirty = false; $('siteMsg').textContent = ''; resetAppForm(); resetCatForm(); store.discard();
+  });
+
+  // apps
+  $('a-icon').innerHTML = '<option value="">อัตโนมัติตามชื่อแอพ</option>' + Object.keys(ICONS).map(k => `<option value="${k}">${ICONS[k].t}</option>`).join('');
+  function icoPrev() {
+    const k = ICONS[$('a-icon').value] ? $('a-icon').value : autoIcon($('a-name').value + ' ' + $('a-desc').value);
+    $('a-icoPrev').innerHTML = tile(catOf($('a-cat').value).color, k);
+  }
+  for (const id of ['a-name', 'a-desc', 'a-icon', 'a-cat']) $(id).addEventListener(id === 'a-icon' || id === 'a-cat' ? 'change' : 'input', icoPrev);
+  function resetAppForm() {
+    $('a-id').value = ''; $('a-name').value = ''; $('a-url').value = ''; $('a-desc').value = ''; $('a-icon').value = ''; $('a-err').textContent = ''; icoPrev();
+    $('appFormTitle').textContent = 'เพิ่มลิงก์แอพ'; $('appSave').textContent = 'เพิ่มแอพ'; $('appCancel').hidden = true;
+  }
+  $('appCancel').addEventListener('click', resetAppForm);
+  $('appForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (!ready()) return;
+    const id = $('a-id').value, name = $('a-name').value.trim(), url = $('a-url').value.trim(), cat = $('a-cat').value;
+    $('a-err').textContent = '';
+    if (!name) { $('appMsg').textContent = 'ใส่ชื่อแอพก่อน'; $('a-name').focus(); return; }
+    if (url && !okUrl(url)) { $('a-err').textContent = 'ลิงก์ต้องขึ้นต้นด้วย https:// และไม่มีเว้นวรรค'; $('a-url').focus(); return; }
+    if (!cat) { $('appMsg').textContent = 'เพิ่มหมวดก่อนในแท็บ “หมวด”'; return; }
+    const old = apps.find(a => a.id === id);
+    const inCat = apps.filter(a => a.cat === cat);
+    const order = old && old.cat === cat ? old.order : (inCat.length ? Math.max(...inCat.map(a => a.order)) + 10 : 10);
+    const d = {name, url, cat, desc: $('a-desc').value.trim(), icon: ICONS[$('a-icon').value] ? $('a-icon').value : '', order};
+    const btn = $('appSave'); btn.disabled = true; $('appMsg').textContent = 'กำลังบันทึก';
+    try {
+      if (old) await db.doc('apps/' + id).set(d); else await db.collection('apps').add(d);
+      $('appMsg').textContent = ''; toast(old ? 'แก้ไขแอพแล้ว' : 'เพิ่มแอพแล้ว'); resetAppForm(); $('a-name').focus();
+    } catch (x) { $('appMsg').textContent = errText(x); }
+    btn.disabled = !ready();
+  });
+
+  async function reorder(list, id, dir, coll) {
+    const i = list.findIndex(x => x.id === id), j = i + dir;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    const arr = list.slice(); [arr[i], arr[j]] = [arr[j], arr[i]];
+    try { for (let k = 0; k < arr.length; k++) if (arr[k].order !== (k + 1) * 10) await db.doc(coll + '/' + arr[k].id).update({order: (k + 1) * 10}); }
+    catch (x) { toast(errText(x)); }
+  }
+
+  $('appList').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b || !ready()) return;
+    const a = apps.find(x => x.id === b.dataset.id); if (!a) return;
+    const act = b.dataset.act;
+    if (act === 'aedit') {
+      $('a-id').value = a.id; $('a-name').value = a.name; $('a-url').value = a.url; $('a-desc').value = a.desc; $('a-icon').value = a.icon || '';
+      if (cats.some(c => c.id === a.cat)) $('a-cat').value = a.cat;
+      icoPrev(); $('appFormTitle').textContent = 'แก้ไขแอพ'; $('appSave').textContent = 'บันทึกการแก้ไข'; $('appCancel').hidden = false;
+      $('appForm').scrollIntoView({block: 'start'}); $('a-name').focus({preventScroll: true});
+    } else if (act === 'adel') {
+      const {id, ...data} = a; b.disabled = true;
+      try { await db.doc('apps/' + id).delete(); toast(`ลบ “${a.name}” แล้ว`, () => db.doc('apps/' + id).set(data)); if ($('a-id').value === id) resetAppForm(); }
+      catch (x) { toast(errText(x)); b.disabled = false; }
+    } else {
+      await reorder(apps.filter(x => x.cat === a.cat).sort(byOrder), a.id, act === 'aup' ? -1 : 1, 'apps');
+    }
+  });
+
+  // categories
+  function resetCatForm() {
+    $('c-id').value = ''; $('c-name').value = ''; $('c-col-0').checked = true;
+    $('catFormTitle').textContent = 'เพิ่มหมวด'; $('catSave').textContent = 'เพิ่มหมวด'; $('catCancel').hidden = true;
+  }
+  $('catCancel').addEventListener('click', resetCatForm);
+  $('catForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (!ready()) return;
+    const id = $('c-id').value, name = $('c-name').value.trim();
+    const color = okColor((document.querySelector('input[name=c-color]:checked') || {}).value || PAL[0]);
+    if (!name) { $('catMsg').textContent = 'ใส่ชื่อหมวดก่อน'; $('c-name').focus(); return; }
+    const old = cats.find(c => c.id === id);
+    const order = old ? old.order : (cats.length ? Math.max(...cats.map(c => c.order)) + 10 : 10);
+    const btn = $('catSave'); btn.disabled = true; $('catMsg').textContent = 'กำลังบันทึก';
+    try {
+      if (old) await db.doc('cats/' + id).set({name, color, order}); else await db.collection('cats').add({name, color, order});
+      $('catMsg').textContent = ''; toast(old ? 'แก้ไขหมวดแล้ว' : 'เพิ่มหมวดแล้ว'); resetCatForm();
+    } catch (x) { $('catMsg').textContent = errText(x); }
+    btn.disabled = !ready();
+  });
+  $('catList').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b || !ready()) return;
+    const c = cats.find(x => x.id === b.dataset.id); if (!c) return;
+    const act = b.dataset.act;
+    if (act === 'cedit') {
+      $('c-id').value = c.id; $('c-name').value = c.name;
+      const i = PAL.indexOf(c.color); $('c-col-' + (i < 0 ? 0 : i)).checked = true;
+      $('catFormTitle').textContent = 'แก้ไขหมวด'; $('catSave').textContent = 'บันทึกการแก้ไข'; $('catCancel').hidden = false;
+      $('catForm').scrollIntoView({block: 'start'}); $('c-name').focus({preventScroll: true});
+    } else if (act === 'cdel') {
+      const n = apps.filter(a => a.cat === c.id).length;
+      if (n) { toast(`หมวดนี้มี ${n} แอพ ย้ายหรือลบแอพก่อน`); return; }
+      const {id, ...data} = c; b.disabled = true;
+      try { await db.doc('cats/' + id).delete(); toast(`ลบหมวด “${c.name}” แล้ว`, () => db.doc('cats/' + id).set(data)); if ($('c-id').value === id) resetCatForm(); }
+      catch (x) { toast(errText(x)); b.disabled = false; }
+    } else {
+      await reorder(cats.slice().sort(byOrder), c.id, act === 'cup' ? -1 : 1, 'cats');
+    }
+  });
+
+  /* ---------- data ---------- */
+  renderSwatches();
+  renderAll();
+
+  const fail = () => { failed = true; renderAll(); };
+  let dbSite = null, dbCats = null, dbApps = null;
+  const apply = () => {
+    if (!dbSite || !dbCats || !dbApps) return;
+    site = dbSite; cats = dbCats; apps = dbApps; live = true;
+    renderAll();
+  };
+  db.doc('site/config').onSnapshot(s => { dbSite = cleanSite(s.data()); apply(); }, fail);
+  db.collection('cats').onSnapshot(q => { dbCats = q.docs.map(cleanCat); apply(); }, fail);
+  db.collection('apps').onSnapshot(q => { dbApps = q.docs.map(cleanApp); apply(); }, fail);
+  addEventListener('draftchange', renderAll);
+}
+</script>
+</body>
+</html>
