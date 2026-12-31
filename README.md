@@ -8,17 +8,29 @@
 | `store.js` | อ่านข้อมูลและเก็บฉบับร่าง |
 | `data.json` | ชื่อหน่วยงาน ข้อมูลติดต่อ หมวด และลิงก์แอพ |
 
-## เปิดเว็บด้วย GitHub Pages
+## เปิดเว็บด้วย Cloudflare Pages
 
-1. นำไฟล์ชุดนี้เข้า branch `main`
-2. ไปที่ Settings → Pages เลือก Deploy from a branch → `main` → `/ (root)` แล้วกด Save
-3. เว็บจะอยู่ที่ https://pjgpy7gmvf-lang.github.io/Planning-and-Budgeting-Section/
+1. เข้า https://dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git
+2. เลือก repo `Planning-and-Budgeting-Section` แล้วตั้งค่าตามตาราง
+3. กด Save and Deploy เว็บจะอยู่ที่ `https://<ชื่อโปรเจกต์>.pages.dev`
+
+| ช่อง | ค่า |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | เว้นว่าง |
+| Build output directory | `/` |
+
+หลังจากนั้นเว็บจะอัปเดตเองทุกครั้งที่ไฟล์ใน `main` เปลี่ยน
 
 ## แก้ไขข้อมูล
 
 1. เปิดเว็บแล้วเติม `#admin` ท้ายที่อยู่
 2. แก้ไขแล้วกดบันทึก การแก้ไขจะเป็นฉบับร่าง เห็นเฉพาะในเครื่องนั้น
 3. กดดาวน์โหลด `data.json` แล้วอัปโหลดแทนไฟล์เดิมใน branch `main`
+4. รอ Cloudflare อัปเดตเว็บสักครู่ ทุกคนจะเห็นข้อมูลใหม่
+
+ไฟล์ที่อัปโหลดต้องชื่อ `data.json` เท่านั้น
 
 ใครก็เปิดหน้า `#admin` ได้ แต่มีเพียงผู้ที่มีสิทธิ์เขียน repo นี้เท่านั้นที่เผยแพร่ได้
 
